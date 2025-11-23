@@ -1,0 +1,52 @@
+CREATE DATABASE ecommerce;
+use ecommerce;
+
+CREATE TABLE customer(
+id INT auto_increment primary key,
+name varchar(100) not null,
+email varchar(100) not null,
+address varchar(255) );
+
+CREATE TABLE orders(
+id INT auto_increment primary key,
+cust_id INT,
+order_date date,
+total_amount decimal(10,2),
+FOREIGN KEY(cust_id) references customer(id)
+);
+
+CREATE TABLE product(
+id INT auto_increment primary key,
+name varchar(100) not null,
+price decimal(10,2),
+description text);
+
+INSERT INTO customer (name, email, address)
+VALUES
+('Ravi Kumar', 'ravi@example.com', 'Chennai, India'),
+('Priya Sharma', 'priya@example.com', 'Mumbai, India'),
+('Arjun Patel', 'arjun@example.com', 'Ahmedabad, India');
+
+select * from customer;
+
+
+INSERT INTO product (name, price, description)
+VALUES
+('product A', 25.00, 'product A description'),
+('product B', 35.00, 'product B description'),
+('product C', 40.00, 'product C description'),
+('product D', 60.00, 'product D description');
+
+
+select * from product;
+
+INSERT INTO orders (cust_id, order_date, total_amount)
+VALUES
+(1, curdate(), 100.00),
+(2, curdate()-interval 10 day, 200.00),
+(1, curdate()-interval 40 day, 150.00),
+(3, curdate()-interval 40 day, 60.00);
+
+select * from orders;
+
+

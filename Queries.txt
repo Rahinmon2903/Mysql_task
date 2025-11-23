@@ -1,0 +1,200 @@
+Question
+1)Retrieve all customers who have placed an order in the last 30 days.?
+
+Answer:
+
+select distinct c.* 
+from customer c
+join orders o ON c.id = o.cust_id
+where o.order_date >= curdate()-interval 30 day; 
+
+Output:
+
+Ravi Kumar	ravi@example.com	Chennai, India
+Priya Sharma	priya@example.com	Mumbai, India
+
+
+Question
+2)Get the total amount of all orders placed by each customer.?
+
+Answer:
+
+SELECT 
+    c.id,
+    c.name,
+    SUM(o.total_amount) AS total_spent
+FROM customer c
+JOIN orders o ON c.id = o.cust_id
+GROUP BY c.id, c.name;
+
+Output:
+
+1	Ravi Kumar	250.00
+2	Priya Sharma	200.00
+3	Arjun Patel	60.00
+
+Question
+3)Update the price of Product C to 45.00.?
+
+Answer:
+
+UPDATE product set price= 45.00 where id=3;
+
+select * from product;
+
+Output:
+
+1	product A	25.00	product A description
+2	product B	35.00	product B description
+3	product C	45.00	product C description
+4	product D	60.00	product D description
+
+Question
+4)Add a new column discount to the products table.?
+
+Answer:
+
+ALTER TABLE product ADD COLUMN discount decimal(5,2) default 0.00;
+
+select * from product;
+
+Output:
+
+1	product A	25.00	product A description	0.00
+2	product B	35.00	product B description	0.00
+3	product C	45.00	product C description	0.00
+4	product D	60.00	product D description	0.00
+
+Question
+5)Retrieve the top 3 products with the highest price.?
+
+Answer:
+
+select * from product order by price desc limit 3;
+
+Output:
+
+4	product D	60.00	product D description	0.00
+3	product C	45.00	product C description	0.00
+2	product B	35.00	product B description	0.00
+
+Question
+6)Get the names of customers who have ordered Product A.?
+
+Answer:
+
+create table order_items (
+    id INT auto_increment primary key,
+    order_id INT not null,
+    product_id INT not null,
+    quantity INT default 1,
+    price_each decimal(10,2) not null,
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (product_id) REFERENCES product(id)
+);
+
+insert into order_items (order_id, product_id, quantity, price_each)
+values
+(1, 1, 2, 25.00),     
+(1, 3, 1, 40.00),     
+(2, 2, 1, 35.00),     
+(3, 4, 1, 60.00),    
+(4, 1, 1, 25.00);     
+ 
+
+
+select distinct c.name
+from customer c
+join orders o on c.id = o.cust_id
+join order_items oi on o.id = oi.order_id
+join product p on oi.product_id = p.id
+where p.name = 'product A';
+
+
+
+Output:
+
+Ravi Kumar
+Arjun Patel
+
+Question
+7)Join the orders and customers tables to retrieve the customer's name and order date for each order.?
+
+Answer:
+
+select  c.name,o.order_date 
+from customer c
+join orders o ON c.id = o.cust_id;
+
+
+Output:
+
+Ravi Kumar	2025-11-23
+Ravi Kumar	2025-10-14
+Priya Sharma	2025-11-13
+Arjun Patel	2025-10-14
+
+
+Question
+8)Retrieve the orders with a total amount greater than 150.00.?
+
+Answer:
+
+
+select * from orders where total_amount > 150.00;
+
+Output:
+
+2	2	2025-11-13	200.00
+
+Question
+9)Normalize the database by creating a separate table for order items and updating the orders table to reference the order_items table.?
+
+Answer:
+
+create table order_items (
+    id INT auto_increment primary key,
+    order_id INT not null,
+    product_id INT not null,
+    quantity INT default 1,
+    price_each decimal(10,2) not null,
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (product_id) REFERENCES product(id)
+);
+
+select * from order_items;
+
+explanation:
+I normalized the database by creating an order_items table with foreign 
+keys order_id and product_id to remove redundancy and properly link orders with products.
+
+
+
+
+Output:
+
+13	1	1	2	25.00
+14	1	3	1	40.00
+15	2	2	1	35.00
+16	3	4	1	60.00
+17	4	1	1	25.00
+
+initally I added some rows and deleted it so the id starts from 13
+
+Question
+10)Retrieve the average total of all orders.?
+
+Answer:
+
+select avg(total_amount)as average_total from orders;
+
+
+Output:
+
+127.500000
+
+			
+				
+			
+				
+				
